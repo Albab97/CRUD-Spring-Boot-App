@@ -20,8 +20,9 @@ public class StudentController {
 
     // create Student
     @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        Student createdStudent = studentService.createStudent(student);
+    public ResponseEntity<Student> createStudent(@RequestBody Student studentReq){
+        studentReq.setDeleted(false);
+        Student createdStudent = studentService.createStudent(studentReq);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(createdStudent);
@@ -75,6 +76,17 @@ public class StudentController {
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> deleteById(@PathVariable Long id){
         Boolean isDeleted = studentService.deleteStudent(id);
+
+        if(!isDeleted){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok("Record deleted");
+    }
+
+    @PatchMapping("/delete-soft/{id}")
+    public ResponseEntity<String> deleteSoftlyById(@PathVariable Long id){
+        Boolean isDeleted = studentService.deleteStudentSoftly(id);
 
         if(!isDeleted){
             return ResponseEntity.notFound().build();
