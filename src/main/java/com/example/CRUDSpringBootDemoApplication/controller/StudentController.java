@@ -1,7 +1,12 @@
 package com.example.CRUDSpringBootDemoApplication.controller;
 
+import com.example.CRUDSpringBootDemoApplication.dto.CreateStudentRequestDto;
+import com.example.CRUDSpringBootDemoApplication.dto.CreateStudentResponseDto;
+import com.example.CRUDSpringBootDemoApplication.dto.UpdateStudentRequestDto;
+import com.example.CRUDSpringBootDemoApplication.dto.UpdateStudentResponseDto;
 import com.example.CRUDSpringBootDemoApplication.entity.Student;
 import com.example.CRUDSpringBootDemoApplication.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,19 +24,20 @@ public class StudentController {
     }
 
     // create Student
-    @PostMapping
-    public ResponseEntity<Student> createStudent(@RequestBody Student studentReq){
-        studentReq.setDeleted(false);
-        Student createdStudent = studentService.createStudent(studentReq);
+    @PostMapping("/create")
+    public ResponseEntity<CreateStudentResponseDto> createStudent
+    (@Valid @RequestBody CreateStudentRequestDto studentReq){
+
+        CreateStudentResponseDto createdStudent = studentService.createStudent(studentReq);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(createdStudent);
     }
 
     // read one Student
-    @GetMapping("/get/{id}")
-    public ResponseEntity<Student> getStudent(@PathVariable Long id){
-        Student studentResponse = studentService.getStudent(id);
+    @GetMapping("/get")
+    public ResponseEntity<CreateStudentResponseDto> getStudent(@RequestParam Long id){
+        CreateStudentResponseDto studentResponse = studentService.getStudent(id);
 
         if(studentResponse == null){
             return ResponseEntity
@@ -43,8 +49,8 @@ public class StudentController {
                 .body(studentResponse);
     }
     @GetMapping("/getAll")
-    public ResponseEntity<List<Student>> getAllStudent(){
-        List<Student> studentList = studentService.getAllStudents();
+    public ResponseEntity<List<CreateStudentResponseDto>> getAllStudent(){
+        List<CreateStudentResponseDto> studentList = studentService.getAllStudents();
 
         if(studentList.isEmpty()){
             return ResponseEntity
@@ -58,9 +64,9 @@ public class StudentController {
 
     // update Student
     @PutMapping("/update/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id,
-                                                 @RequestBody Student studentReq){
-        Student studentResponse = studentService.updateStudent(id,studentReq);
+    public ResponseEntity<UpdateStudentResponseDto> updateStudent(@PathVariable Long id,
+                                                 @RequestBody UpdateStudentRequestDto studentReq){
+        UpdateStudentResponseDto studentResponse = studentService.updateStudent(id,studentReq);
 
         if(studentResponse == null){
             return ResponseEntity
