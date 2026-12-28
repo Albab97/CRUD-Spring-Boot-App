@@ -39,11 +39,11 @@ public class StudentController {
     public ResponseEntity<CreateStudentResponseDto> getStudent(@RequestParam Long id){
         CreateStudentResponseDto studentResponse = studentService.getStudent(id);
 
-        if(studentResponse == null){
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(null);
-        }
+//        if(studentResponse == null){
+//            return ResponseEntity
+//                    .status(HttpStatus.NOT_FOUND)
+//                    .body(null);
+//        }
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(studentResponse);
@@ -52,11 +52,11 @@ public class StudentController {
     public ResponseEntity<List<CreateStudentResponseDto>> getAllStudent(){
         List<CreateStudentResponseDto> studentList = studentService.getAllStudents();
 
-        if(studentList.isEmpty()){
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(null);
-        }
+//        if(studentList.isEmpty()){
+//            return ResponseEntity
+//                    .status(HttpStatus.NOT_FOUND)
+//                    .body(null);
+//        }
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(studentList);
@@ -68,11 +68,11 @@ public class StudentController {
                                                  @RequestBody UpdateStudentRequestDto studentReq){
         UpdateStudentResponseDto studentResponse = studentService.updateStudent(id,studentReq);
 
-        if(studentResponse == null){
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(null);
-        }
+//        if(studentResponse == null){
+//            return ResponseEntity
+//                    .status(HttpStatus.NOT_FOUND)
+//                    .body(null);
+//        }
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(studentResponse);
@@ -81,23 +81,24 @@ public class StudentController {
     // delete Student
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> deleteById(@PathVariable Long id){
-        Boolean isDeleted = studentService.deleteStudent(id);
+//        Boolean isDeleted = studentService.deleteStudent(id);
+        studentService.deleteStudent(id);
+//        if(!isDeleted){
+//            return ResponseEntity.notFound().build();
+//        }
 
-        if(!isDeleted){
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok("Record deleted");
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @PatchMapping("/delete-soft/{id}")
     public ResponseEntity<String> deleteSoftlyById(@PathVariable Long id){
-        Boolean isDeleted = studentService.deleteStudentSoftly(id);
+//        Boolean isDeleted = studentService.deleteStudentSoftly(id);
+//
+//        if(!isDeleted){
+//            return ResponseEntity.notFound().build();
+//        }
+        studentService.deleteStudentSoftly(id);
 
-        if(!isDeleted){
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok("Record deleted");
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
